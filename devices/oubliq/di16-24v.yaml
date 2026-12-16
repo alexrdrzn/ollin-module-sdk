@@ -1,0 +1,29 @@
+# Módulo de ejemplo para el futuro rack Oubliq (fase de hardware).
+schema: ollin-device/1.0
+kind: module
+id: oubliq.di16-24v
+version: 1.0.0
+vendor: Oubliq
+vendor_id: 0x0001
+product_id: 0x0101
+name: "DI16 24VDC"
+hardware:
+  revisions: [A]
+bus:
+  protocol: ollinbus/1
+  current_mA: 40
+io:
+  - group: DI
+    kind: digital_in
+    channels: 16
+    data_type: BOOL
+    area: I
+    electrical: "24 VDC, tipo 1, aislamiento óptico"
+parameters:
+  - name: filter_ms
+    label: "Filtro de entrada"
+    type: enum
+    values: [0.1, 1, 3, 10]
+    default: 3
+    unit: ms
+    scope: module
